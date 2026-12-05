@@ -7,11 +7,13 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_HRM_TimeTrackingPayrollIntegration', 201 << 8);
+if (!defined('SS_ksf_FA_HRM')) {
+    define('SS_ksf_FA_HRM', 117 << 8);
+}
 if (!defined('SA_HRM_PAYROLL_VIEW')) {
-    define('SA_HRM_PAYROLL_VIEW', SS_ksf_FA_HRM_TimeTrackingPayrollIntegration | 1);
-    define('SA_HRM_PAYROLL_MANAGE', SS_ksf_FA_HRM_TimeTrackingPayrollIntegration | 2);
-    define('SA_HRM_PAYROLL_ADMIN', SS_ksf_FA_HRM_TimeTrackingPayrollIntegration | 3);
+    define('SA_HRM_PAYROLL_VIEW', SS_ksf_FA_HRM | 25);
+    define('SA_HRM_PAYROLL_MANAGE', SS_ksf_FA_HRM | 26);
+    define('SA_HRM_PAYROLL_ADMIN', SS_ksf_FA_HRM | 27);
 }
 class hooks_ksf_FA_HRM_TimeTrackingPayrollIntegration extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'PAYROLL_RESOLVE', 'PAYROLL_FIELDS', 'PAYROLL_LIST');
@@ -20,7 +22,7 @@ class hooks_ksf_FA_HRM_TimeTrackingPayrollIntegration extends hooks {
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM_TimeTrackingPayrollIntegration] = _("Payroll");
+        $security_sections[SS_ksf_FA_HRM] = _("HRM Management");
         $security_areas['SA_HRM_PAYROLL_VIEW'] = array(SA_HRM_PAYROLL_VIEW, _("View payroll runs"));
         $security_areas['SA_HRM_PAYROLL_MANAGE'] = array(SA_HRM_PAYROLL_MANAGE, _("Manage payroll runs"));
         $security_areas['SA_HRM_PAYROLL_ADMIN'] = array(SA_HRM_PAYROLL_ADMIN, _("Administer payroll"));
@@ -39,7 +41,7 @@ class hooks_ksf_FA_HRM_TimeTrackingPayrollIntegration extends hooks {
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_HRM_TimeTrackingPayrollIntegration' => SS_ksf_FA_HRM_TimeTrackingPayrollIntegration,
+            'SS_ksf_FA_HRM' => SS_ksf_FA_HRM,
             'SA_HRM_PAYROLL_VIEW' => SA_HRM_PAYROLL_VIEW,
             'SA_HRM_PAYROLL_MANAGE' => SA_HRM_PAYROLL_MANAGE,
             'SA_HRM_PAYROLL_ADMIN' => SA_HRM_PAYROLL_ADMIN,
