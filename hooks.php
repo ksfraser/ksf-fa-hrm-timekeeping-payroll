@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/ComposerDependencies.php';
-\Ksfraser\FrontAccounting\HRM\TimeTrackingPayrollIntegration\Utils\ComposerDependencies::ensure(__DIR__);
+\ksfraser\FrontAccounting\Common\Utils\ComposerDependencies::ensure(__DIR__);
 $autoload_path = dirname(__FILE__) . '/vendor/autoload.php';
 if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
@@ -28,14 +28,14 @@ class hooks_ksf_FA_HRM_TimeTrackingPayrollIntegration extends hooks {
     }
     function activate_extension($company, $check_only = true) {
         if ($check_only) { return true; }
-        \Ksfraser\FrontAccounting\HRM\TimeTrackingPayrollIntegration\Utils\ComposerDependencies::ensure(__DIR__);
+        \ksfraser\FrontAccounting\Common\Utils\ComposerDependencies::ensure(__DIR__);
         $this->update_databases($company, array(
             '0_hrm_timesheet_payroll_integration.sql' => array('hrm_timesheet_payroll_integration'),
         ), false);
         return true;
     }
     private function ensure_composer_dependencies() {
-        \Ksfraser\FrontAccounting\HRM\TimeTrackingPayrollIntegration\Utils\ComposerDependencies::ensure(__DIR__);
+        \ksfraser\FrontAccounting\Common\Utils\ComposerDependencies::ensure(__DIR__);
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
